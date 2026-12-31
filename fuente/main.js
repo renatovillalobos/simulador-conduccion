@@ -106,7 +106,7 @@ let turnoE=0;const ORD=[0,1,0,2];
 function renderMirrors(){if(!playing||view!==0||camO)return;for(let k=0;k<4;k++){const i=ORD[turnoE++%4],m=mirr[i];m.o.getWorldPosition(vq);esR.center.copy(vq);esR.radius=.16;if(!fruR.intersectsSphere(esR))continue;vp.set(m.cx,m.cy,m.cz);my.b.localToWorld(vp);m.c.position.copy(vp);m.c.rotation.set(-.03,-(player.rh??player.h)+Math.PI+m.yaw,0,'YXZ');if(my.qT)m.c.quaternion.premultiply(my.qT);fpv(false);if(m.hide)my.visible=false;ren.setRenderTarget(m.rt);pinta(m.c);ren.setRenderTarget(null);fpv(true);my.visible=true;return}}
 let hudN=0,ahorro=0,lodF=0,last=0,acc=0,fpsT=0,fpsN=0,hudT=0,slow=0;
 function sim(dt){readInput();stepWorld(dt);if(playing){recycle(dt);stepPlayer(dt);stepPhys(dt);stepSueltos(dt);stepExam(dt);pasoTunel(dt);if(ex.mode==='practica'||ex.mode==='libre')stepHazard(dt);if(!ex.done&&((ex.mode==='examen'&&ex.t>600)||(ex.mode==='examen25'&&ex.t>1500)))finish()}}
-function loop(now){requestAnimationFrame(loop);if(MOV&&now-last<9.5)return;if(!ready||MOV&&!playing){last=now;return}const now0=performance.now();if(AUT.rs){AUT.rs=0;resize()}let dt=Math.min(.1,(now-last)/1000||.016);last=now;
+function loop(now){requestAnimationFrame(loop);if(MOV&&now-last<9.5)return;if(!ready||!playing&&(MOV||!$('carga').hidden)){last=now;return}const now0=performance.now();if(AUT.rs){AUT.rs=0;resize()}let dt=Math.min(.1,(now-last)/1000||.016);last=now;
   if(HC.busy){acc=0;if(!paused)HC.idle(dt)}else if(!paused){acc+=dt;let n=0;while(acc>=1/60&&n<6){guardaPaso();if(player.espera&&input.gas>.04){player.espera=0;player.hand=false}sim(1/60);acc-=1/60;n++}if(n===6)acc=0;drainEvents()}
   alf=paused||HC.busy?1:clamp(acc*60,0,1);
   tick(dt);tzTick();vigilaZ(dt);

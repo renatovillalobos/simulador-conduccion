@@ -70,5 +70,5 @@ async function tzCarga(x,z){while(TZ.cur)if(obra(50))break;const p=player,F=p.ac
   if(!n){entra(1e9);luces(x,z);return}const ver=()=>{if(DAT.listo||DAT.cola)c.hidden=false};if(fuera&&(n>2||Q.some(t=>!listaZ(t))||Q.some(t=>dT(t,x,z)<150)))ver();const Zs=[...new Set(Q.flatMap(t=>t.zs))].filter(z=>z.st!==2);
   for(let k=0;Zs.some(z=>z.st!==2);k++){pintaC('Bajando tus calles',.0);const r=setInterval(()=>pintaC('Bajando tus calles',Zs.filter(z=>z.st===2).length/Zs.length*.5),150);await Promise.all(Zs.map(z=>pideZona(z,!DAT.listo).catch(()=>0)));clearInterval(r);if(Zs.some(z=>z.st!==2)){pintaC(navigator.onLine===false?'Sin internet: reintentando':'Internet va lento: reintentando',0);await new Promise(r=>setTimeout(r,1000))}}
   let k=0;while(Q.length){const t=Q.pop();if(t.st)continue;abre(t);for(;;){const f=obra(DAT.listo||DAT.cola?60:12);pintaC('Construyendo tus calles',.5+(k+.5)/n*.5);if(f)break;await nextF0()}k++;await nextF0()}
-  if(DAT.listo||DAT.cola)c.hidden=v;NUP.length=0;while(TZ.ent){entra(12);await nextF0()}entra(1e9);luces(x,z);TZ.lx=1e9;lodF=1}
+  NUP.length=0;while(TZ.ent){entra(playing?12:40);await nextF0()}entra(1e9);if(DAT.listo||DAT.cola)c.hidden=v;luces(x,z);TZ.lx=1e9;lodF=1}
 const nextF0=()=>new Promise(r=>{const m=new MessageChannel();m.port1.onmessage=()=>r();m.port2.postMessage(0)});
