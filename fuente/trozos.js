@@ -1,5 +1,5 @@
 // ===== La ciudad se construye por trozos de 450 m alrededor del coche y se suelta al alejarse =====
-const TZ={dbg:{},S:450,L:new Map(),on:new Map(),q:[],cur:null,R0:MOV?420:640,R1:MOV?560:830,n:0,ms:0,max:0,pico:18,ent:null,lx:1e9,lz:1e9,lamx:1e9,lamz:1e9};
+const TZ={dbg:{},S:450,L:new Map(),on:new Map(),q:[],cur:null,R0:LIG?[0,330,270][LIG]:MOV?420:640,R1:LIG?[0,450,370][LIG]:MOV?560:830,n:0,ms:0,max:0,pico:18,ent:null,lx:1e9,lz:1e9,lamx:1e9,lamz:1e9};
 let EE=[],PP=[],ZZ=[],NDS=[],BLS=[],PARS=[],PARC=[],TL=null;const CM={},WOK=[],EDF=new Map();
 const cm=(k,f)=>CM[k]||(CM[k]=f()),comp=g=>{g.userData.comp=1;return g};
 const tk=(x,z)=>Math.floor((x+400)/450)+','+Math.floor((z+300)/450);

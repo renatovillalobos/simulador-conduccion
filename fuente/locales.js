@@ -3,11 +3,13 @@ const LOCT=new Map();function iniLocales(L){for(const l of L){const k=tk(l[0],l[
 const HL=(x,z,n)=>{const v=Math.sin(x*12.9898+z*78.233)*43758.5453;return Math.floor((v-Math.floor(v))*n)};
 const LETRA=['800 40px Overpass,Arial,sans-serif','700 40px Georgia,"Times New Roman",serif','700 40px "Trebuchet MS",Verdana,sans-serif','900 38px "Arial Black",Arial,sans-serif','600 42px "Gill Sans",Optima,Candara,sans-serif','italic 700 40px Georgia,serif'];
 // rótulos de un trozo: una sola textura en blanco y negro; el color va en los vértices
+// un solo lienzo para todos los rótulos: con uno por fila, el iPhone se quedaba sin memoria de imágenes
+let LZR=null;const lienzoR=()=>{if(!LZR){const c=document.createElement('canvas');c.width=2048;c.height=64;LZR=c.getContext('2d',{willReadFrequently:true})}LZR.setTransform(1,0,0,1,0,0);return LZR};
 class Rotulos{constructor(){this.L=[]}
   // x,z centro; y altura; rot orientación; w,h medidas; t texto; f fondo; c letra; i tipo de letra
   pon(x,y,z,rot,w,h,t,f,c,i=0,lit=.0,inc=0){this.L.push({x,y:y+(ANC===null?alt(x,z):ANC),z,rot,w,h,t,f,c,i,lit,inc})}
   *haz(){const L=this.L,n=L.length;if(!n)return;const W=2048,CH=64,NC=4,F=Math.ceil(n/NC),H=F*CH,mt=MOV?2:1,w2=W/mt,h2=H/mt,D=new Uint8Array(w2*h2);
-    for(let r=0;r<F;r++){const c=document.createElement('canvas');c.width=W;c.height=CH;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#000';g.fillRect(0,0,W,CH);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+    for(let r=0;r<F;r++){const g=lienzoR();g.fillStyle='#000';g.fillRect(0,0,W,CH);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
       for(let k=0;k<NC&&r*NC+k<n;k++){const s=L[r*NC+k];if(!s.t)continue;g.font=LETRA[s.i];const m=g.measureText(s.t).width,px=CH/s.h,an=512/s.w,rx=an/px,li=s.t.split('|'),q=Math.max(...li.map(a=>g.measureText(a).width)),e=Math.min(li.length>1?.62:1.12,480/(q*rx));li.forEach((a,j)=>{g.setTransform(rx*e,0,0,e,k*512+256,li.length>1?CH*(.29+j*.44):CH*.54);g.fillText(a,0,0)});g.setTransform(1,0,0,1,0,0)}
       const d=g.getImageData(0,0,W,CH).data;if(mt===2)for(let y=0;y<CH/2;y++){const o=(h2-1-r*CH/2-y)*w2,q=y*2*W*4;for(let x=0;x<w2;x++)D[o+x]=(d[q+x*8]+d[q+x*8+4]+d[q+W*4+x*8]+d[q+W*4+x*8+4])>>2}else for(let y=0;y<CH;y++){const o=(H-1-r*CH-y)*W,q=y*W*4;for(let x=0;x<W;x++)D[o+x]=d[q+x*4]}yield}
     const tx=new T3.DataTexture(D,w2,h2,T3.RedFormat,T3.UnsignedByteType);tx.minFilter=T3.LinearMipmapLinearFilter;tx.magFilter=T3.LinearFilter;tx.generateMipmaps=true;tx.anisotropy=ANI;tx.unpackAlignment=1;tx.needsUpdate=true;tx.onUpdate=()=>{tx.image={width:w2,height:h2,data:null};tx.onUpdate=null};
