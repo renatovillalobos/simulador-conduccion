@@ -36,6 +36,7 @@ function*trocea(B){const P=B.p.a,N=B.n.a,U=B.u.a,C=B.c.a,nt=B.p.length/9,S=AL.s,
     let x0=1e9,x1=-1e9;for(const v of V){x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0])}let R=V;for(let i=Math.floor((x0-AL.x0)/S)+1;R;i++){const c=AL.x0+i*S;if(c>=x1-1e-6)break;let q=null;corta(R,1,0,c,filas,w=>q=w);R=q}if(R)filas(R)}
   B.p=o.p;B.n=o.n;B.u=o.u;B.c=o.c}
 // sube a su altura todos los vértices de un lote
+function*subeG(B){if(!AL.ok)return;const P=B.p.a,k=B.dk?1:0;NV=k;for(let i=0,n=B.p.length;i<n;i+=3){P[i+1]+=alt(P[i],P[i+2]);if(i%12288===12285){NV=0;yield;NV=k}}NV=0}
 function sube(B){if(!AL.ok)return;const P=B.p.a;for(let i=0,n=B.p.length;i<n;i+=3)P[i+1]+=alt(P[i],P[i+2])}
 // matrices de objetos repetidos: siguen la cuesta, salvo las piezas de un edificio, que van a su nivel
 const _g=[0,0];function subeM(m){if(m.up)return m;m.up=1;const e=m.elements;if(m.hy!==undefined){e[13]+=m.hy;m.hy=undefined;return m}const h=alt(e[12],e[14],_g);for(const c of[0,4,8])e[c+1]+=_g[0]*e[c]+_g[1]*e[c+2];e[13]+=h;return m}

@@ -220,8 +220,8 @@ zebras.forEach((z,i)=>z.id=i);
 const o1={},o2={};
 for(const p of paths){let a=1e9,b=-1e9,c=1e9,d=-1e9;const F=p.f;for(let i=0;i<F.length;i+=2){const x=F[i],z=F[i+1];if(x<a)a=x;if(x>b)b=x;if(z<c)c=z;if(z>d)d=z}p.bb=[a,b,c,d]}
 const enCaja=(p,x,z,r)=>x>p.bb[0]-r&&x<p.bb[1]+r&&z>p.bb[2]-r&&z<p.bb[3]+r;
-const ZG=new Map();for(const z of zebras){const k=Math.floor(z.x/60)*4099+Math.floor(z.z/60);(ZG.get(k)||ZG.set(k,[]).get(k)).push(z)}
-for(const p of paths)for(let i_=Math.floor((p.bb[0]-22)/60);i_<=Math.floor((p.bb[1]+22)/60);i_++)for(let j_=Math.floor((p.bb[2]-22)/60);j_<=Math.floor((p.bb[3]+22)/60);j_++)for(const z of ZG.get(i_*4099+j_)||[]){if(!enCaja(p,z.x,z.z,z.hw+3))continue;let s0=-1;const F=p.f;for(let i=0,m=F.length>>1;i<m;i++){const a_=F[i*2]-z.x,b_=F[i*2+1]-z.z,u=a_*z.fx+b_*z.fz,w=a_*-z.fz+b_*z.fx;if(Math.abs(u)<2.1&&Math.abs(w)<z.hw){s0=p.cum[i];break}}if(s0>=0){const q=p.pts[p.cum.indexOf(s0)];p.zeb.push({z,s:s0,w:(q[0]-z.x)*-z.fz+(q[1]-z.z)*z.fx})}}
+const WOZ=[],ZG=new Map();for(const z of zebras){const k=Math.floor(z.x/60)*4099+Math.floor(z.z/60);(ZG.get(k)||ZG.set(k,[]).get(k)).push(z)}
+for(const p of paths)for(let i_=Math.floor((p.bb[0]-22)/60);i_<=Math.floor((p.bb[1]+22)/60);i_++)for(let j_=Math.floor((p.bb[2]-22)/60);j_<=Math.floor((p.bb[3]+22)/60);j_++)for(const z of ZG.get(i_*4099+j_)||WOZ){const bb=p.bb,rz=z.hw+3;if(!(z.x>bb[0]-rz&&z.x<bb[1]+rz&&z.z>bb[2]-rz&&z.z<bb[3]+rz))continue;let s0=-1;const F=p.f;for(let i=0,m=F.length>>1;i<m;i++){const a_=F[i*2]-z.x,b_=F[i*2+1]-z.z,q_=Math.max(Math.abs(a_),Math.abs(b_))-rz-1;if(q_>1){i+=Math.floor(q_/.85);continue}const u=a_*z.fx+b_*z.fz,w=a_*-z.fz+b_*z.fx;if(Math.abs(u)<2.1&&Math.abs(w)<z.hw){s0=p.cum[i];break}}if(s0>=0){const q=p.pts[p.cum.indexOf(s0)];p.zeb.push({z,s:s0,w:(q[0]-z.x)*-z.fz+(q[1]-z.z)*z.fx})}}
 for(const p of paths)p.zeb.sort((a,b)=>a.s-b.s);
 
 // ===== Semáforos =====
@@ -237,14 +237,8 @@ function pedSig(n,a,need){ // cruzar el brazo a: verde cuando ese brazo está en
 // ===== Aceras: contornos calculados con el trazado real =====
 const FIL=6,PW=2.5;const blocks=[];
 function inPoly(x,z,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
-const EG=new Map(),EX=new Map();let ROAD=[],EF=null;
-function initGeo(g){ROAD=g.road;let nE=0;for(const poly of ROAD)for(const P of poly)nE+=P.length;EF=new Float64Array(nE*4);let e_=0;const RX=new Map();for(const poly of ROAD)for(const P of poly)for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],k=e_++;EF[k*4]=a[0];EF[k*4+1]=a[1];EF[k*4+2]=b[0];EF[k*4+3]=b[1];
-    const x0=Math.floor(Math.min(a[0],b[0])/24),x1=Math.floor(Math.max(a[0],b[0])/24),z0=Math.floor(Math.min(a[1],b[1])/24),z1=Math.floor(Math.max(a[1],b[1])/24);for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){const q=x*100003+z,L=EG.get(q);L?L.push(k):EG.set(q,[k])}
-    for(let j=z0;j<=z1+1;j++){const zq=j*24+1e-7;if((a[1]>zq)!==(b[1]>zq)){const L=RX.get(j),v=(b[0]-a[0])*(zq-a[1])/(b[1]-a[1])+a[0];L?L.push(v):RX.set(j,[v])}}}
-  EX.clear();for(const[j,L]of RX)EX.set(j,Float64Array.from(L).sort());ROAD=[];
-  for(const P of g.ped){const b={ped:P,st:[]},c=[0];for(let i=0;i<P.length;i++){const q=P[(i+1)%P.length];c.push(c[i]+hyp(q[0]-P[i][0],q[1]-P[i][1]))}b.cum=c;b.len=c[P.length];const X=P.map(p=>p[0]),Y=P.map(p=>p[1]);b.bb=[X,Y].flatMap(L=>[L.reduce((a,c)=>Math.min(a,c)),L.reduce((a,c)=>Math.max(a,c))]);blocks.push(b)}
-  for(const z of zebras){z.end=[];for(const s of[-1,1]){const ex=z.x-z.fz*s*(z.hw+PW),ez=z.z+z.fx*s*(z.hw+PW);let best=1e9,bb,bs;for(const b of blocks)if(enCaja(b,ex,ez,12)){const P=b.ped,n=P.length;for(let i=0;i<n;i++){const p=P[i],q=P[(i+1)%n],ax=q[0]-p[0],az=q[1]-p[1],l2=ax*ax+az*az||1,t=clamp(((ex-p[0])*ax+(ez-p[1])*az)/l2,0,1),d=hyp(p[0]+ax*t-ex,p[1]+az*t-ez);if(d<best){best=d;bb=b;bs=Math.min(b.len-.01,b.cum[i]+t*Math.sqrt(l2))}}}z.gap=Math.max(z.gap||0,best);const E={b:bb,s:bs,z,side:s};z.end.push(E);if(best<4)bb.st.push(E)}}}
-let onRoad=function(x,z){if(NV&&tabH(x,z)!==null)return true;let c=false;const L=EG.get(Math.floor(z/6));if(!L)return false;for(const[a,b,d,e]of L)if((b>z)!==(e>z)&&x<(d-a)*(z-b)/(e-b)+a)c=!c;return c};
+const EG=new Map();
+let onRoad=()=>false;
 const onWalk=(x,z)=>!onRoad(x,z);
 function pedAt(b,s,o){s=mod(s,b.len);let l=0,h=b.ped.length;while(h-l>1){const m=(l+h)>>1;if(b.cum[m]<=s)l=m;else h=m}const i=l,p=b.ped[i],q=b.ped[(i+1)%b.ped.length],d=b.cum[i+1]-b.cum[i]||1;o.x=lerp(p[0],q[0],(s-b.cum[i])/d);o.z=lerp(p[1],q[1],(s-b.cum[i])/d);o.dx=(q[0]-p[0])/d;o.dz=(q[1]-p[1])/d;return o}
 // ===== Agentes =====

@@ -1,4 +1,5 @@
 movil.js
+mani.js
 net.js
 vida.js
 drive.js
@@ -35,6 +36,7 @@ reflejos.js
 ligero.js
 cabina.js
 trozos.js
+datos.js
 locales.js
 detalle.js
 paseo.js
@@ -68,3 +70,5 @@ juntos.js
 juntosz.js
 tactil.js
 charla.js
+tapado.js
+pronto.js

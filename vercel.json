@@ -6,7 +6,8 @@
   "regions": ["cdg1"],
   "functions": { "api/ws.js": { "maxDuration": 300 } },
   "headers": [
-    { "source": "/(datos|modelo)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
+    { "source": "/d/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(modelo)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Permissions-Policy", "value": "camera=(self), microphone=(self), fullscreen=(self), screen-wake-lock=(self)" }, { "key": "X-Content-Type-Options", "value": "nosniff" }] }
   ]
 }

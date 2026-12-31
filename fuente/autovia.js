@@ -41,4 +41,7 @@ function vacaTick(dt){const V=VACA,q=cam.position,d=hyp(V.x-q.x,V.z-q.z);if(d>42
   if(playing&&!paused&&D<70&&(simT-V.mu>14||keys.KeyH&&simT-V.mu>2.4)){V.mu=simT;muuu();if(!V.vista){V.vista=1;msg('¡Muuu! Has encontrado la vaquita de la carretera de Toledo');msgT=6}}}
 
 // ¿caería dentro de un carril (o de un giro) que pasa a esa misma altura?
-function pisaCarril(x,z,dk,m){for(const p of cercaP(x,z)){if(x<p.bb[0]-3||x>p.bb[1]+3||z<p.bb[2]-3||z>p.bb[3]+3)continue;const f=p.f,h=((p.e?p.e.w:3.2)/2+m-.25)**2;for(let i=0;i<f.length;i+=2){const a=f[i]-x,b=f[i+1]-z;if(a*a+b*b<h&&(p.dk?p.dk[i>>1]:0)===dk)return true}}return false}
+// puntos de los carriles de cada cuadro de 40 m, seguidos en memoria: x, z, medio ancho, tablero
+const PCC=new Map();function puntosC(x,z){const i=Math.floor(x/40),j=Math.floor(z/40),k=i*4099+j;let o=PCC.get(k);if(o)return o;const A=[],x0=i*40-10,x1=x0+60,z0=j*40-10,z1=z0+60;for(const p of PQ.get(k)||WOK){const f=p.f,w=(p.e?p.e.w:3.2)/2,D=p.dk,bb=p.bb;for(let n=0;n<f.length;n+=2){const a=f[n],b=f[n+1],q=Math.max(x0-a,a-x1,z0-b,b-z1);if(q>2){n+=2*Math.floor(q/.85)-2;continue}if(a>x0&&a<x1&&b>z0&&b<z1)A.push(a,b,w,D?D[n>>1]:0)}}if(PCC.size>4000)PCC.clear();PCC.set(k,o=Float32Array.from(A));return o}
+function pisaCarril(x,z,dk,m){if(m<3.9&&TBOK){const A=puntosC(x,z);for(let i=0;i<A.length;i+=4){const a=A[i]-x,b=A[i+1]-z,w=A[i+2]+m-.25;if(a*a+b*b<w*w&&A[i+3]===dk)return true}return false}return pisaC0(x,z,dk,m)}
+let TBOK=0;function pisaC0(x,z,dk,m){for(const p of cercaP(x,z)){if(x<p.bb[0]-3||x>p.bb[1]+3||z<p.bb[2]-3||z>p.bb[3]+3)continue;const f=p.f,h=((p.e?p.e.w:3.2)/2+m-.25)**2;for(let i=0;i<f.length;i+=2){const a=f[i]-x,b=f[i+1]-z;if(a*a+b*b<h&&(p.dk?p.dk[i>>1]:0)===dk)return true}}return false}

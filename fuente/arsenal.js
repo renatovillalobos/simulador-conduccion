@@ -86,7 +86,7 @@ for(let i=0;i<ARM.length;i++)if(!AR[i])console.warn('arma sin modelo',i);
 FAM[2].push(18,24);FAM[3].push(20,19);FAM[4].length=0;FAM[4].push(4,21,22,14);FAM[5].push(25);FAM[11].push(13,23);ORDA.length=0;ORDA.push(...FAM.flat());FAM.forEach((f,n)=>FUL[n]=f[0]);
 // ---------- sonido: grabaciones de verdad con el eco del sitio ----------
 const SAR={b:null,s:null,p:0,u:{},bus:null,ac:null};
-async function cargaSAR(){if(SAR.p||!AC)return;SAR.p=1;try{const s=await(await fetch('datos/armas.json')).json(),q=await(await fetch('datos/armas.mp3')).arrayBuffer(),b=await AC.decodeAudioData(q);
+async function cargaSAR(){if(SAR.p||!AC)return;SAR.p=1;try{const s=JSON.parse(new TextDecoder().decode(await trae('armas.json'))),q=(await trae('armas.mp3')).slice().buffer,b=await AC.decodeAudioData(q);
   // el mp3 puede traer unos milisegundos de más: se busca el arranque real de cada toma
   const D=b.getChannelData(0),R=b.sampleRate;for(const k in s)for(const e of s[k]){const a=Math.max(0,Math.floor((e[0]-.03)*R)),z=Math.min(D.length,a+Math.floor(.14*R));let m=0;for(let i=a;i<z;i++)m=Math.max(m,Math.abs(D[i]));let i=a;while(i<z&&Math.abs(D[i])<m*.12)i++;const t=Math.max(0,i/R-.0015);e[1]-=t-e[0];e[0]=t}SAR.b=b;SAR.s=s}catch(e){}}
 // eco: rebotes en las fachadas y cola difusa

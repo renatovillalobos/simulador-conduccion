@@ -27,7 +27,7 @@ function drawLods(){const x=cam.position.x,z=cam.position.z;if(!lodF&&!camO&&Mat
 const fruR=new T3.Frustum(),mFru=new M4(),esR=new T3.Sphere();
 function dentroVista(c){c.updateMatrixWorld();fruR.setFromProjectionMatrix(mFru.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse))}
 function pinta(c){dentroVista(c);const L=RAP.tmp;L.length=0;for(const o of scene.children){if(!o.visible)continue;if(o.ra){esR.center.copy(o.position);esR.radius=o.ra;if(!fruR.intersectsSphere(esR))continue}L.push(o)}
-  if(MOV&&c!==cam){const x=c.position.x,z=c.position.z;for(const b of RAP.act)if((b.todo||hyp(b.s.center.x-x,b.s.center.z-z)<b.s.radius+110)&&fruR.intersectsSphere(b.s))for(const o of b.act){const u=o.userData;if(!(u.r&&u.r[1]<=340)||o.fs==='arb')L.push(o)}}else for(const b of RAP.act)if(b.todo||fruR.intersectsSphere(b.s))for(const o of b.act)L.push(o);
+  if(MOV&&c!==cam){const x=c.position.x,z=c.position.z;for(const b of RAP.act)if((b.todo||hyp(b.s.center.x-x,b.s.center.z-z)<b.s.radius+110)&&fruR.intersectsSphere(b.s))for(const o of b.act){const u=o.userData;if(!o.oc&&(!(u.r&&u.r[1]<=340)||o.fs==='arb'))L.push(o)}}else for(const b of RAP.act)if(b.todo||fruR.intersectsSphere(b.s))for(const o of b.act)if(!o.oc)L.push(o);
   const D=scene.children;let ac=ren.autoClear;if(c===cam&&PRP.on)prepinta(c);scene.children=L;try{ren.render(scene,c)}finally{scene.children=D;ren.autoClear=ac}}
 // primero solo la profundidad de lo que tapa (edificios y suelo cercanos): así cada píxel se ilumina una sola vez
 const PRP={on:false,s:null,n:0};

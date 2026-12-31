@@ -3,7 +3,7 @@ function buildEste(){buildHitos();if(!GEOD.tab)return;const AS=new Batch(),HO=ne
   const Y=(x,z,H)=>H-altT(x,z); // lo que falta desde el terreno hasta la cota H
   const otro=(t,x,z,H)=>{const L=TBG.get(Math.floor(x/12)*8192+Math.floor(z/12));if(L)for(const g of L){if(g.t===t)continue;const u=(x-g.a[0])*g.x+(z-g.a[1])*g.z,w=Math.abs(-(x-g.a[0])*g.z+(z-g.a[1])*g.x);if(u>-.8&&u<g.l+.8&&w<g.hw&&Math.abs(g.a[2]-H)<1.5)return true}return false};
   // ¿pasa algún carril (del puente, dk=1, o del suelo, dk=0) por donde iría el muro?
-  const pasa=(x,z,dk,m)=>{for(const p of cercaP(x,z)){if(x<p.bb[0]-m||x>p.bb[1]+m||z<p.bb[2]-m||z>p.bb[3]+m)continue;const f=p.f;for(let i=0;i<f.length;i+=2)if((p.dk?p.dk[i>>1]:0)===dk&&Math.abs(f[i]-x)<m&&Math.abs(f[i+1]-z)<m)return true}return false};
+  const pasa=(x,z,dk,m)=>{const A=puntosC(x,z);for(let i=0;i<A.length;i+=4)if(A[i+3]===dk&&Math.abs(A[i]-x)<m&&Math.abs(A[i+1]-z)<m)return true;return false};
   for(const t of TABS){if(t.via===2)continue;const P=t.P,n=P.length,W=t.hw,azul=/Toledo|Capuchinos/.test(t.e.name)&&P[0][1]>2300,gal=azul?[.13,.24,.55]:[.60,.62,.63],N=P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],l=hyp(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]});
     const V=(i,o,h)=>{const x=P[i][0]-N[i][1]*o,z=P[i][1]+N[i][0]*o;return[x,Y(x,z,P[i][2]+h),z]},cl=i=>P[i][2]-altT(P[i][0],P[i][1]),uv=(...q)=>q.flatMap(v=>[v[0]/3.2,v[2]/3.2]);let ac=0,bajo=null;
     for(let i=0;i<n-1;i++){const l=hyp(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]),c=Math.min(cl(i),cl(i+1)),up=c>3.3,m=[(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2,(P[i][2]+P[i+1][2])/2],[dx,dz]=N[i];
