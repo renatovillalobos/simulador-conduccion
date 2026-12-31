@@ -32,6 +32,7 @@ nitido.js
 luzfina.js
 luzglobal.js
 reflejos.js
+ligero.js
 cabina.js
 trozos.js
 locales.js
