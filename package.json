@@ -1,0 +1,9 @@
+{
+  "name": "simulador-conduccion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "dev": "node local.js" },
+  "dependencies": { "ws": "^8.23.0" }
+}
