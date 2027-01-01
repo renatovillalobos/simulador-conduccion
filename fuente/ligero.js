@@ -8,9 +8,18 @@ cam_('shadowmap_pars_fragment','#elif defined( SHADOWMAP_TYPE_PCF_SOFT )','#elif
 const p0=ph;ph=(n,...a)=>{const t=p0(n,...a);t.name=n;return t};
 Object.defineProperty(T3.MeshStandardMaterial.prototype,'normalMap',{configurable:true,get(){return this._nm||null},set(v){this._nm=v&&/^cab/.test(v.name||'')?v:null}})}
 
-// el ajuste automático recuerda lo que este móvil aguanta, y si ni al mínimo va fino, la próxima vez arranca más ligero
-if(MOV){let ini=0,t=0;const a0=autoCalidad;autoCalidad=(dt,js)=>{if(!ini){ini=1;const q=lsM('mvAj').split(',').map(Number);if(q[0]>=.55&&q[0]<=1&&q[2]===LIG){pr=q[0];ahorro=Math.max(0,Math.min(3,q[1]|0));AUT.rs=1;lodF=1}}
-  a0(dt,js);if(!playing||paused||(t+=dt)<4)return;t=0;lsM('mvAj',[pr.toFixed(2),ahorro,LIG].join());if(ahorro>2&&pr<.57&&AUT.ms>30&&!AUT.cap){if((AUT.lig=(AUT.lig||0)+1)>4&&LIG<2)lsM('mvLig',LIG+1)}else AUT.lig=0}}
+// Ajuste automático del móvil: cambia una cosa, mide y se queda con ella solo si sirve de algo.
+// Con el ahorro de batería el iPhone se queda en 30 imágenes: bajar la nitidez no ayuda, así que no se baja.
+if(MOV){const NV=[1,.86,.74,.63,.52,.42],M={i:2,n:0,t:0,js:0,ok:0,mal:0,pr:null,quieto:0,techo:0,sal:0,cap:0},pon=i=>{M.i=clamp(i,0,NV.length-1);pr=NV[M.i];AUT.rs=1;M.sal=.35;M.n=M.t=M.js=0};
+  Promise.resolve().then(()=>{const q=lsM('mvAj3').split(',').map(Number);if(q.length===3&&q[2]===LIG){M.i=clamp(q[0]|0,0,5);ahorro=clamp(q[1]|0,0,3)}pr=NV[M.i]});
+  const guarda=()=>lsM('mvAj3',[M.i,ahorro,LIG].join());
+  autoCalidad=(dt,js)=>{if(!playing||paused||document.hidden){M.n=M.t=M.js=0;M.sal=.5;return}if(M.sal>0){M.sal-=dt;return}if(dt>.09)return;M.n++;M.t+=dt;M.js+=js;if(M.t<1.2)return;const ms=M.t/M.n*1000,j=M.js/M.n;M.n=M.t=M.js=0;AUT.ms=ms;AUT.jms=j;if(M.quieto>0)M.quieto--;if(M.tq>0)M.tq--;
+    $('ritmo').textContent=`${Math.round(1000/ms)} imágenes/s · cálculo ${j.toFixed(1)} ms · ${NIT.w}×${NIT.h} · ahorro ${ahorro}${M.cap?' · límite del móvil':''}${LIG?' · ligero '+LIG:''}`;
+    // ¿ha servido el último cambio?
+    if(M.pr){const p=M.pr;M.pr=null;if(p.sube){if(ms>p.ms*1.07){M.techo=p.i;M.tq=50;pon(p.i)}guarda();return}if(ms>p.ms*.9){M.cap=1;M.quieto=40;ahorro=p.a;lodF=1;pon(p.i);guarda();return}M.cap=0;guarda()}
+    const lento=ms>(M.cap?36.5:19.2);
+    if(lento){M.ok=0;if(++M.mal<2)return;M.mal=0;const p={ms,i:M.i,a:ahorro};if(M.quieto&&ms<36.5)return;if(j>ms*.6&&ahorro<3){ahorro++;lodF=1;M.sal=.3;M.pr=p}else if(M.i<(ms>36.5?5:4)){pon(M.i+2);M.pr=p}else if(ahorro<3){ahorro++;lodF=1;M.sal=.3;M.pr=p}return}
+    M.mal=0;if(++M.ok<3)return;M.ok=0;if(ahorro>0&&j<9){ahorro--;lodF=1;M.sal=.3;return}if(M.i>M.techo){M.pr={sube:1,ms,i:M.i};pon(M.i-1)}else if(M.techo&&!M.tq)M.techo=0}}
 
 // los coches en marcha que van lejos se pintan juntos, una sola vez por modelo
 if(MOV){let F={},es=null;const col=new T3.Color(),s0=syncCars;syncCars=dt=>{s0(dt);if(es!==scene){es=scene;F={}}for(const k in F)F[k].count=0;if(!playing||camO)return;const x=cam.position.x,z=cam.position.z;
