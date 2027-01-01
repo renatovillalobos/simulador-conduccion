@@ -1,6 +1,10 @@
 // ===== Con amigos: los mismos monstruos, poderes y sorpresas para todos =====
 const num=(d,i,a=-4e4,b=4e4)=>clamp(+d[i]||0,a,b);
+const espN=(d,cr)=>{let e=ESX.L.find(e=>e.net&&e.id===+d[0]);return e};
 Object.assign(AVJ,{
+ esn:(A,d)=>{if(!EQ()||AMI.host||!ESPX[d[1]]||espN(d)||ESX.L.length>3)return;const e=aparece(d[1],{id:+d[0],s:num(d,2,0,1),x:num(d,3),z:num(d,4),pq:clamp(d[5]|0,0,60)});if(e){e.p.nE={x:e.p.x,z:e.p.z,h:0};e.ta=simT}},
+ esm:(A,d)=>{if(!EQ()||AMI.host)return;let e=espN(d);if(!e){AVJ.esn(A,[d[0],d[4],d[5],d[1],d[2],d[6]]);e=espN(d)}if(e){e.p.nE={x:num(d,1),z:num(d,2),h:num(d,3,-99,99)};e.ta=simT}},
+ esd:(A,d)=>{if(!EQ()||AMI.host)return;const e=espN(d);if(e)dilo(e.p,String(d[1]).slice(0,90))},
  peg:(A,d)=>{if(EQ()&&!AMI.host)pegaZ(num(d,0),num(d,1),num(d,2),num(d,3,0,12),num(d,4,0,90),{up:num(d,5,0,14),coches:0})},
  avz:(A,d)=>{if(EQ()&&!AMI.host)marcaS(num(d,0),num(d,1),num(d,2,.5,14),num(d,3,.1,4))},
  ond:(A,d)=>{if(EQ()&&!AMI.host)ondaS(num(d,0),num(d,1),num(d,2,1,40),num(d,3,0,50),num(d,4,4,24))},
