@@ -74,3 +74,4 @@ tapado.js
 pronto.js
 movilv.js
 jx.js
+entrada.js

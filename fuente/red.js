@@ -16,10 +16,10 @@ async function redEntra(cod,ficha,creo){RED.err='';let R=null;try{R=window.claud
   const L=[...RED.P.values()];if(!creo&&!L.length){redSale();RED.err='No hay nadie en la sala '+cod+'. Comprueba el código.';return false}
   if(L.length>=MAXJ){redSale();RED.err='La sala '+cod+' ya tiene '+MAXJ+' personas.';return false}
   if(L.some(a=>a.v&&a.v!==VRED)){redSale();RED.err='Tu amigo tiene otra versión del juego. Recargad los dos la página.';return false}return true}
-const VRED=2;
+const VRED=3;
 function redSale(){if(!RED.on)return;RED.on=0;try{RED.fin&&RED.fin()}catch(e){}try{const p=RED.R.leave();p&&p.catch&&p.catch(()=>{})}catch(e){}RED.R=null;RED.P.clear();RED.ev=[];RED.k={}}
 // ----- recibir -----
-function redLee(){if(!RED.R)return;let L=[];try{L=RED.R.peers()}catch(e){return}const n=RED.hoy(),viv=new Set();for(const q of L){if(redMia(q)){RED.yo=q.peer;continue}const d=q.presence;if(!d||!d.v||typeof d.t!=='number')continue;viv.add(q.peer);let A=RED.P.get(q.peer);
+function redLee(){if(!RED.R)return;let L=[];try{L=RED.R.peers()}catch(e){return}const n=RED.hoy(),viv=new Set();for(const q of L){if(redMia(q)){RED.yo=q.peer;continue}const d=q.presence;if(!d||!d.v||typeof d.t!=='number')continue;let A=RED.P.get(q.peer);if(!A&&RED.ido&&RED.ido.get(q.peer)===d.t)continue;viv.add(q.peer);
     if(!A){A={id:q.peer,B:[],ev:-1,off:1e18,dl:140,jit:0,ult:n,v:d.v,nac:n,of:[]};RED.P.set(q.peer,A)}if(d===A.d)continue;A.d=d;A.o=+d.o||1e13;A.h=d.h?1:0;if(d.m)A.m=d.m;if(d.t===A.t)continue;
     const vi=A.t!==undefined&&d.t<A.t-2000;if(vi){A.B.length=0;A.off=1e18;A.of.length=0}A.t=d.t;A.ult=n;
     // reloj del otro: la menor diferencia vista en los últimos segundos
@@ -30,7 +30,7 @@ function redLee(){if(!RED.R)return;let L=[];try{L=RED.R.peers()}catch(e){return}
     if(d.k&&RED.yo&&d.k[RED.yo]!==undefined)A.ac=+d.k[RED.yo];
     if(Array.isArray(d.e))for(const e of d.e){if(!Array.isArray(e)||!(+e[0]>A.ev))continue;if(A.ev<0&&!A.oye){}A.ev=+e[0];if(e[1]&&e[1]!==RED.yo)continue;if(RED.alAviso)try{RED.alAviso(A,String(e[2]),e.slice(3))}catch(x){console.warn('aviso',x)}}
     RED.k[q.peer]=A.ev}
-  for(const[id,A]of RED.P)if(!viv.has(id)&&n-A.ult>700||n-A.ult>9000){RED.P.delete(id);delete RED.k[id];if(RED.alIrse)RED.alIrse(A)}}
+  for(const[id,A]of RED.P)if(!viv.has(id)&&n-A.ult>700||n-A.ult>9000){RED.P.delete(id);delete RED.k[id];(RED.ido=RED.ido||new Map()).set(id,A.t);if(RED.alIrse)RED.alIrse(A)}}
 // ----- quién manda: el que lleva más tiempo en la sala -----
 const redVivo=(A,ms=2200)=>RED.hoy()-A.ult<ms;
 function redOrden(){const L=[{id:RED.yo,o:RED.o,h:typeof document!=='undefined'&&document.hidden?1:0,yo:1}];for(const A of RED.P.values())if(redVivo(A))L.push(A);return L.sort((a,b)=>(a.h||0)-(b.h||0)||a.o-b.o||(a.id<b.id?-1:1))}

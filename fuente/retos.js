@@ -19,7 +19,7 @@ function finReto(k){FAL.on=0;const R=RETO[k],T=simT-HI.t0;objetivo('');let t=R.n
 {const s0=stepPlayer;stepPlayer=dt=>{if(JG.on&&AM.on)gripAM();s0(dt);if(JG.on&&FAL.on&&!CA.pie)vigila(dt)}}
 {const s0=saleJ;saleJ=()=>{if(JG.on&&(FAL.on||HI.cap))resetExam({eval:0,mode:'libre',night:0,rain:0});FAL.on=0;HI.cap=null;s0()}}
 // tráfico con carácter: algunos van con prisa y pegados, otros muy despacio
-{const s0=stepCars;stepCars=dt=>{if(JG.on)for(const c of cars)if(c.car_===undefined&&c.bold){const r=(c.id*.618+c.col)%1;c.car_=r<.16?1:r<.3?-1:0;if(c.car_>0){c.bold=1.42;c.T=.55}else if(c.car_<0){c.bold=.66;c.T=2.3}}s0(dt)}}
+{const s0=stepCars;stepCars=dt=>{if(JG.on)for(const c of cars)if((!c.p||!c.p.sp)&&!c.fixed&&!c.dyn&&!c.net&&!c.mb)c.fixed=true;if(JG.on)for(const c of cars)if(c.car_===undefined&&c.bold){const r=(c.id*.618+c.col)%1;c.car_=r<.16?1:r<.3?-1:0;if(c.car_>0){c.bold=1.42;c.T=.55}else if(c.car_<0){c.bold=.66;c.T=2.3}}s0(dt)}}
 // ---------- editor de misiones ----------
 const TPE={ir:['Llegar a un sitio','ir'],mata:['Acabar con zombis','mata'],aguanta:['Aguantar un tiempo','aguanta'],coge:['Recoger una caja','coge'],jefe:['Vencer a un jefe','jefe'],nido:['Destruir un nido','nido'],conduce:['Llegar en coche','conduce']};
 const MPR=()=>{try{return JSON.parse(localStorage.getItem('simMadrid.misiones')||'[]')}catch(e){return[]}},mprG=L=>{try{localStorage.setItem('simMadrid.misiones',JSON.stringify(L.slice(0,30)))}catch(e){}};
