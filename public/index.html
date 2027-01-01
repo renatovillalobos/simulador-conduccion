@@ -162,7 +162,6 @@ async function entra(nm){nm=String(nm).toLowerCase();const P=new Map(),cb=new Se
 const sala={join:async nm=>window.__r=await entra(nm),connected:()=>true};window.claude={use:async n=>n==='room'?sala:null}})();
 </script>
 <script>
-{
 // ===== Móvil: se detecta por la pantalla táctil y todo pesa menos =====
 const MOV=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse)').matches;if(MOV)document.documentElement.classList.add('mov');
 
@@ -5003,7 +5002,7 @@ function blanco(e){const p=player;let B={x:p.x,z:p.z,yo:1},m=hyp(e.x-p.x,e.z-p.z
   for(const q of CA.en)if(q.b==='a'&&!q.mu){const d=hyp(q.x-e.x,q.z-e.z)*1.15;if(d<m){m=d;B=q}}
   if(e.b==='z'&&!e.D.jefe)for(const q of peds){if(q.st==='down'||q.rag||noMord(q)||q.zc&&(q.zc.m==='mord'||q.zc.m==='cae'))continue;const dx=q.x-e.x,dz=q.z-e.z;if(Math.abs(dx)>20||Math.abs(dz)>20)continue;const d=hyp(dx,dz)*1.05;if(d<m){m=d;B={x:q.x,z:q.z,ci:q}}}return B}
 function pasoE(dt){const p=player,n0=NV;NV=p.dk||0;CA.tS=(CA.tS||0)-dt;const sus=CA.tS<=0;if(sus)CA.tS=1.1;
-  for(let i=CA.en.length-1;i>=0;i--){const e=CA.en[i],D=e.D;if(e.mu){e.tM+=dt;if(D.vu&&e.y>alt(e.x,e.z)+.6){e.vy=(e.vy||0)-9*dt;e.y=Math.max(alt(e.x,e.z)+.6,e.y+e.vy*dt);if(e.y<=alt(e.x,e.z)+.61){JG.sac=1;boom(1,0);for(let k=0;k<10;k++)humoJ(e.x+(Math.random()-.5)*6,.5,e.z+(Math.random()-.5)*6,2.5,2.2,0,1,0,.5,0xb0a894)}}if(e.tM>(e.cu?14:7)){if(e.b!=='z')for(let k=0;k<9;k++)humoA(e.x+(Math.random()-.5)*2,altE(e)+Math.random()*1.4,e.z+(Math.random()-.5)*2,1.6,1.4,0,.6,0,.45,0xb9b4a8);quita(e)}continue}
+  for(let i=CA.en.length-1;i>=0;i--){const e=CA.en[i];if(!e)continue;const D=e.D;if(e.mu){e.tM+=dt;if(D.vu&&e.y>alt(e.x,e.z)+.6){e.vy=(e.vy||0)-9*dt;e.y=Math.max(alt(e.x,e.z)+.6,e.y+e.vy*dt);if(e.y<=alt(e.x,e.z)+.61){JG.sac=1;boom(1,0);for(let k=0;k<10;k++)humoJ(e.x+(Math.random()-.5)*6,.5,e.z+(Math.random()-.5)*6,2.5,2.2,0,1,0,.5,0xb0a894)}}if(e.tM>(e.cu?14:7)){if(e.b!=='z')for(let k=0;k<9;k++)humoA(e.x+(Math.random()-.5)*2,altE(e)+Math.random()*1.4,e.z+(Math.random()-.5)*2,1.6,1.4,0,.6,0,.45,0xb9b4a8);quita(e)}continue}
     e.tD=Math.max(0,e.tD-dt);e.gol=Math.max(0,e.gol-dt);e.cd-=dt;e.fu=Math.max(0,(e.fu||0)-dt);fuegoE(e,dt);if(e.mu)continue;if(e.b==='z')gotea(e,dt);const dj=hyp(e.x-p.x,e.z-p.z);
     if(dj>150&&!D.vu&&lejosE(e,dj))continue;if(estadoZ(e,dt))continue;
     if((e.tB=(e.tB||0)-dt)<=0){e.tB=.3+Math.random()*.2;e.B=blanco(e);if(e.B&&(D.di||D.vu))e.ve=libreV(e.x,e.z,e.B.x,e.B.z)}
@@ -6868,7 +6867,7 @@ async function redEntra(cod,ficha,creo){RED.err='';let R=null;try{R=window.claud
   const L=[...RED.P.values()];if(!creo&&!L.length){redSale();RED.err='No hay nadie en la sala '+cod+'. Comprueba el código.';return false}
   if(L.length>=MAXJ){redSale();RED.err='La sala '+cod+' ya tiene '+MAXJ+' personas.';return false}
   if(L.some(a=>a.v&&a.v!==VRED)){redSale();RED.err='Tu amigo tiene otra versión del juego. Recargad los dos la página.';return false}return true}
-const VRED=1;
+const VRED=2;
 function redSale(){if(!RED.on)return;RED.on=0;try{RED.fin&&RED.fin()}catch(e){}try{const p=RED.R.leave();p&&p.catch&&p.catch(()=>{})}catch(e){}RED.R=null;RED.P.clear();RED.ev=[];RED.k={}}
 // ----- recibir -----
 function redLee(){if(!RED.R)return;let L=[];try{L=RED.R.peers()}catch(e){return}const n=RED.hoy(),viv=new Set();for(const q of L){if(redMia(q)){RED.yo=q.peer;continue}const d=q.presence;if(!d||!d.v||typeof d.t!=='number')continue;viv.add(q.peer);let A=RED.P.get(q.peer);
@@ -7380,6 +7379,13 @@ html.mv.mv.mv:has(#tac[data-m=con]) #cha .bo{top:calc(max(8px,env(safe-area-inse
 html.mv.mv.mv:has(#tac[data-m=con]) #juh .s{top:calc(max(8px,env(safe-area-inset-top)) + 72px);left:50%;transform:translateX(-50%) scale(.84);transform-origin:50% 0}html.mv.mv.mv:has(#tac[data-m=con]) #juh .g{top:max(8px,env(safe-area-inset-top));left:calc(max(12px,env(safe-area-inset-left)) + 156px);flex-direction:column}html.mv.mv.mv:has(#tac[data-m=con]) #juh .g div{font-size:11px;padding:3px 8px 2px 5px}html.mv.mv.mv:has(#tac[data-m=con]):has(#juh) #msg{top:112px}html.mv.mv.mv:has(#tac[data-m=con]) #cha:not(.ab){top:calc(max(8px,env(safe-area-inset-top)) + 112px);left:calc(max(12px,env(safe-area-inset-left)) + 200px)}
 @media(orientation:portrait){html.mv.mv.mv:has(#tac[data-m=con]):has(#cha) #tac .lu{right:calc(var(--r) + 4px);top:calc(var(--t) + 126px)}html.mv.mv.mv:has(#tac[data-m=con]):has(#cha) #tac .cam{right:calc(var(--r) + 64px)}html.mv.mv.mv:has(#tac[data-m=con]) #cha .bo{top:calc(max(8px,env(safe-area-inset-top)) + 186px);right:calc(max(14px,env(safe-area-inset-right)) + 6px);gap:16px}html.mv.mv.mv:has(#tac[data-m=con]) #juh .s{left:12px;transform:scale(.84);transform-origin:0 0;top:calc(max(8px,env(safe-area-inset-top)) + 238px)}html.mv.mv.mv:has(#tac[data-m=con]) #juh .g{left:12px;top:calc(max(8px,env(safe-area-inset-top)) + 280px);flex-direction:row}html.mv.mv.mv:has(#tac[data-m=con]):has(#juh) #msg{top:318px}html.mv.mv.mv:has(#tac[data-m=con]) #cha:not(.ab){left:12px;top:calc(max(8px,env(safe-area-inset-top)) + 292px)}}`;document.head.append(s)}
 
-}
+// ===== La segunda parte se baja solo al abrir la ventana del juego =====
+const J2={st:0,p:null};
+MIS.extremo={n:'Modo extremo',d:'Una sola vida. Cada minuto, más difícil. Un jefe cada tres'};
+function cargaJ2(){return J2.p||(J2.p=(async()=>{const u=new URL('j2.js',document.baseURI).href;for(let i=0;i<3&&!J2.ini;i++)try{const r=await fetch(u);if(!r.ok)throw 0;const s=document.createElement('script');s.textContent=await r.text();document.head.append(s)}catch(e){await new Promise(q=>setTimeout(q,500))}if(!J2.ini)await new Promise(q=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=q;document.head.append(s)});if(!J2.ini){J2.p=null;return 0}J2.st=1;return 1})())}
+{const p0=portadaJ;portadaJ=()=>{p0();cargaJ2()}}
+{const j0=juega;let oc=0;juega=async k=>{if(!J2.st){if(oc)return;oc=1;msg('Preparando…');const r=await cargaJ2();oc=0;if(!r&&CA.mis==='extremo')CA.mis='locura'}return juega2(k,j0)}}
+async function juega2(k,j0){await j0(k);if(J2.ini)J2.ini()}
+
 </script>
 </body></html>

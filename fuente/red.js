@@ -16,7 +16,7 @@ async function redEntra(cod,ficha,creo){RED.err='';let R=null;try{R=window.claud
   const L=[...RED.P.values()];if(!creo&&!L.length){redSale();RED.err='No hay nadie en la sala '+cod+'. Comprueba el código.';return false}
   if(L.length>=MAXJ){redSale();RED.err='La sala '+cod+' ya tiene '+MAXJ+' personas.';return false}
   if(L.some(a=>a.v&&a.v!==VRED)){redSale();RED.err='Tu amigo tiene otra versión del juego. Recargad los dos la página.';return false}return true}
-const VRED=1;
+const VRED=2;
 function redSale(){if(!RED.on)return;RED.on=0;try{RED.fin&&RED.fin()}catch(e){}try{const p=RED.R.leave();p&&p.catch&&p.catch(()=>{})}catch(e){}RED.R=null;RED.P.clear();RED.ev=[];RED.k={}}
 // ----- recibir -----
 function redLee(){if(!RED.R)return;let L=[];try{L=RED.R.peers()}catch(e){return}const n=RED.hoy(),viv=new Set();for(const q of L){if(redMia(q)){RED.yo=q.peer;continue}const d=q.presence;if(!d||!d.v||typeof d.t!=='number')continue;viv.add(q.peer);let A=RED.P.get(q.peer);
