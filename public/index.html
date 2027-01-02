@@ -804,7 +804,7 @@ function stepExam(dt){const p=player,sp=Math.abs(p.v),kmh=sp*3.6;ex.t+=dt;const 
   // salida del cruce anterior
   if(ex.inj&&L.e&&L.p.A===ex.inj.n&&L.s>1.5){const J=ex.inj,n=J.n,b=L.p.a0,d=mod(b-J.a,4),r=ex.oldRoute;
     if(n.type==='ring'){const pre=J.rad.slice(-Math.ceil(5/dt)).filter(q=>q[1]<n.Ro-.5).slice(-Math.ceil(1.2/dt)),m=(n.Ro+n.Ri)/2;if(pre.length>4&&J.turned>1.1&&pre.reduce((s,q)=>s+q[1],0)/pre.length<m-.5)fault('inner','D');if(p.blink!==1&&J.bl2!==1)fault('blinkO','L')}
-    else if(n.type==='T'||n.type==='sig'){const alt=n.conns.some(c=>c.a===J.a&&c.b!==b);if(alt&&d===1&&J.bl!==1&&J.bl2!==1)fault('blinkT','L');if(alt&&d===3&&J.bl!==-1&&J.bl2!==-1)fault('blinkT','L');if(J.p&&J.p.e.n>1&&d!==2&&!J.p.out.some(c=>c.b===b))fault('lane','D')}
+    else if(n.type==='T'||n.type==='sig'){const alt=n.conns.some(c=>c.a===J.a&&c.b!==b),cg=n.conns.find(c=>c.a===J.a&&c.b===b&&!c.bad),d=cg?cg.turn==='R'?1:cg.turn==='L'?3:2:mod(b-J.a,4);if(alt&&d===1&&J.bl!==1&&J.bl2!==1)fault('blinkT','L');if(alt&&d===3&&J.bl!==-1&&J.bl2!==-1)fault('blinkT','L');if(J.p&&J.p.e.n>1&&d!==2&&!J.p.out.some(c=>c.b===b))fault('lane','D')}
     if(r&&r.n===n&&r.b!==b)emit('reroute');ex.inj=null;ex.lanePrev=null;ex.appr=null}
   // línea de entrada
   if(L.e){if(L.d<60)p.appr={n:L.next,a:L.nextArm,d:Math.max(0,L.d)};
