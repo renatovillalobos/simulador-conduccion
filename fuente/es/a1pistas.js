@@ -17,7 +17,7 @@ function pistaDe(k,nv){const T=TIPOS[k]||{},P={k,nv,T,ob:[],ac:[],pin:[],mu:[],v
  if(T.fam==='linea'){const S=T.lado,g=(T.hu||[2.9,2,1.45])[nv],kx=3.9*S,cx=2.75*S,Le=4.3+g;P.bor={x:kx,s:S};P.g={x:2.8*S,y:0,h:0};P.pl={x:2.78*S,y:0,h:0,L:Le,W:2.2};P.pe=(T.pe||[0,0,0])[nv];P.ga=.17-.04*nv;if(T.hu)P.ga=.1;
   for(let i=0;i<5;i++){car(cx,Le/2+2.15+i*5.35,0,i);car(cx,-Le/2-2.15-i*5.35,0,i+5)}
   P.ac.push([S>0?3.9:-9.9,-60,S>0?9.9:-3.9,60],[S>0?-11:5.2,-60,S>0?-5.2:11,60]);
-  for(const s of[-1,1]){P.pin.push([1.72*S,s*Le/2,.1,.9,'t'])}for(let i=-9;i<10;i++)if(S>0)P.pin.push([-1.75,i*6,2.4,.11]);P.an=[-5.2*S,3.9*S];P.calle=1;P.v0=[2.5,Le+6.5];P.sen=S>0?2:1;
+  for(const s of[-1,1]){P.pin.push([1.72*S,s*Le/2,.1,.9,'t'])}for(let i=-9;i<10;i++)if(S>0)P.pin.push([-1.75,i*6,2.4,.11]);P.an=[-5.2*S,3.9*S];P.calle=1;P.v0=[2.5,Le+6.5];
   P.ref={x:0,y:Le/2+2.15}}
  else if(T.fam==='bat'){const w=(T.gar?[2.9,2.6,2.45]:[2.95,2.6,2.45])[nv],x0=T.gar?3.5:3.9,xc=x0+.25+2.15;P.pl={x:x0+2.5,y:0,h:PI2,L:5,W:w};P.g={x:xc,y:0,h:T.at?-PI2:PI2};P.ga=.2-.04*nv;P.s.x=T.at?.9:-.35;if(!T.at)P.s.x=-1.1;P.v0=T.at?[1,14]:[-14,-3];P.an=[-3.1,x0];
   for(let i=-5;i<=5;i++){if(!i)continue;const libre=nv===0&&Math.abs(i)===1&&T.gar?0:0;if(!libre&&(Math.abs(i)<3||i%3))car(xc+.05,i*w,i%2?PI2:-PI2,i+5)}
