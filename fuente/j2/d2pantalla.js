@@ -33,7 +33,7 @@ function pintaSala(){const d=$('pas');if(!d||d.hidden||!PTD.on)return;const q=s=
   sec('c',RED.m.pe|0,()=>{[...q('.ca').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(RED.m.pe|0)))});
   sec('h',CHT.L.slice(-20).map(m=>m.h).join(),()=>{const l=q('.ch .li');l.replaceChildren(...CHT.L.slice(-20).map(m=>{const p=ht('p'),b=ht('b','',p,m.n);b.style.setProperty('--c',(JCO[m.c]||JCO[7])[1]);p.append(m.t);return p}));l.hidden=!CHT.L.length;l.scrollTop=1e6});
   // modo y opciones
-  sec('m',[S.md,S.zo,S.ho,S.du,S.di,S.bo,ma,S.st,PTD.eli?1:0,V.length],()=>pintaModo(q('.mo'),S,M,ma,V.length));
+  sec('m',[S.md,S.zo,S.ho,S.du,S.di,S.bo,ma,S.st,PTD.eli?1:0,V.length,S.cap||0,(S.mi||'').slice(0,40),(S.mi||'').length],()=>pintaModo(q('.mo'),S,M,ma,V.length));
   sec('r',[S.re,S.st==='c'],()=>pintaRes(q('.re'),S));
   // pie
   const ok=q('.ok'),s=S.st==='c'?Math.max(0,Math.ceil((S.t0-ahoraH())/1000)):0,fa=V.filter(A=>A.m.li!==S.n&&!S.sin.includes(A.m.pid));d.dataset.c=s&&yaL?s:'';
