@@ -32,7 +32,7 @@ function redLee(){if(!RED.R)return;let L=[];try{L=RED.R.peers()}catch(e){return}
     RED.k[q.peer]=A.ev}
   for(const[id,A]of RED.P)if(!viv.has(id)&&n-A.ult>700||n-A.ult>9000){RED.P.delete(id);delete RED.k[id];(RED.ido=RED.ido||new Map()).set(id,A.t);if(RED.alIrse)RED.alIrse(A)}}
 // ----- quién manda: el que lleva más tiempo en la sala -----
-const redVivo=(A,ms=2200)=>RED.hoy()-A.ult<ms;
+const redVivo=(A,ms=RED.sp!==undefined&&RED.m&&RED.m.md==='p'?4200:2200)=>RED.hoy()-A.ult<ms;
 function redOrden(){const L=[{id:RED.yo,o:RED.o,h:typeof document!=='undefined'&&document.hidden?1:0,yo:1}];for(const A of RED.P.values())if(redVivo(A))L.push(A);return L.sort((a,b)=>(a.h||0)-(b.h||0)||a.o-b.o||(a.id<b.id?-1:1))}
 const redJefe=()=>redOrden()[0],redMando=()=>!RED.on||!!redJefe().yo;
 // ----- avisos: se repiten hasta que todos dicen que los han visto -----
