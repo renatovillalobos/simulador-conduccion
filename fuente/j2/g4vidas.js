@@ -1,0 +1,16 @@
+// ===== Vidas infinitas en las oleadas: solo y con amigos. Si caes, vuelves en tres segundos y la oleada sigue =====
+const VDI={on:lsX('vidi')?1:0,t:0,n:0,solo:()=>!PTD.on&&VDI.on&&TIPI.includes(CA.mis),sala:()=>jugP()&&M_()===MODX.infinito&&PTD.S.vi===1};
+// un sitio libre, sin nadie encima
+VDI.pon=c=>{let B=null,m=-1;for(let i=0;i<8;i++){const q=sitioP(c,9+rnX(7),i/8*TAU+rnX(.5));let d=99;for(const e of CA.en)if(e.b!=='a'&&!e.mu&&!e.ami)d=Math.min(d,hyp(e.x-q[0],e.z-q[1]));if(d>m){m=d;B=q}}reviveP(B[0],B[1],c);CA.inm=simT+4};
+{const c0=cae;cae=()=>{if(!VDI.solo()||CA.muerto)return c0();const x=document.exitPointerLock;document.exitPointerLock=()=>{};try{c0()}finally{delete document.exitPointerLock;CA.sinP=0}const d=$('jgd');d&&d.remove();VDI.t=3;VDI.n++}}
+// con vidas infinitas no hay récord: así el récord de siempre sigue valiendo
+{const g0=guardaRec;guardaRec=()=>{if(!VDI.solo())g0()}}
+{const e0=empieza;empieza=()=>{e0();VDI.t=VDI.n=0}}
+{const p0=pasoE;pasoE=dt=>{p0(dt);if(VDI.solo()&&CA.muerto){const a=Math.ceil(VDI.t);VDI.t-=dt;if(VDI.t>0){msg('Vuelves en '+Math.ceil(VDI.t));msgT=.5;if(a!==VDI.a){VDI.a=a;beep(440,.07,.07)}}else{const pie=CA.pie;if(pie)VDI.pon([player.x,player.z]);else{levantaYo();CA.hp=100;CA.inm=simT+4;if(JG.k!=='tanque')rescate()}msg('¡Otra vez en pie!');msgT=1.2}}
+ if(VDI.sala()&&CA.muerto&&simT-PTD.mu>3){const q=amigoV(PTD.S)||[player.x,player.z];VDI.pon(q)}}}
+{const p0=MODX.infinito.pinta;MODX.infinito.pinta=(S,dt,t)=>{p0.call(MODX.infinito,S,dt,t);if(S.vi===1&&CA.muerto&&S.p.ok)marP('Oleada '+CA.ola,'Vuelves en '+Math.max(1,Math.ceil(3-(simT-PTD.mu)))+', o antes si te levanta un amigo',pidsG(S).map(k=>[k,S.p.b[k]||0,0]),true)}}
+// con vidas infinitas la partida no acaba sola: la acaba quien dirige
+MODX.infinito.f[2]='Se acaba cuando no queda nadie en pie. Con vidas infinitas, cuando queráis.';
+{const m0=pintaModo;pintaModo=(m,S,M,ma,nv)=>{m0(m,S,M,ma,nv);if(PTD.eli&&ma||M!==MODX.infinito)return;const g=m.querySelector('.op'),l=ht('label','','','Vidas');if(!ma)ht('b','',l,S.vi===1?'Infinitas':'Normales');else{const s=ht('select','',l);s.id='pasVidas';for(const[v,n]of[['0','Normales'],['1','Infinitas']]){const o=ht('option','',s,n);o.value=v;o.selected=+v===(S.vi||0)}s.onchange=()=>cambiaP(S=>{S.vi=+s.value})}g.prepend(l)}}
+// en «Jugar solo»: aparece al elegir una misión de oleadas
+{const m0=J2.menu;J2.menu=()=>{m0();const d=$('jgm');if(!d||d.dataset.vi)return;d.dataset.vi=1;const M=d.querySelector('.m');if(!M)return;const L=M.classList.contains('l')?M:M.querySelector('.l')||M,c=document.createElement('div');c.className='dx';const pinta=()=>{c.hidden=!TIPI.includes(CA.mis);if(c.hidden)return;c.replaceChildren();const h=document.createElement('h3');h.textContent='Vidas';const l=document.createElement('div');l.className='l';for(const[v,n,t]of[[0,'Normales','Si caes, se acaba. Cuenta para el récord'],[1,'Infinitas','Si caes, vuelves en 3 segundos. Sin récord']]){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',VDI.on===v);b.append(n);const s=document.createElement('small');s.textContent=t;b.append(s);b.onclick=()=>{VDI.on=v;lsX('vidi',v);pinta()};l.append(b)}c.append(h,l)};L.after(c);L.addEventListener('click',()=>setTimeout(pinta));pinta()}}
