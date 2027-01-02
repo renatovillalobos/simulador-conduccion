@@ -16,7 +16,9 @@ function stepPlayer(dt){const p=player,I=input;if(!p.S)p.S=susp0();const S=p.S;l
   // ---- volante: el brazo tiene una velocidad máxima y, al soltarlo, es la rueda la que lo endereza ----
   const adm=g=>Math.min(.61,Math.atan(g*mu*CO.L/Math.max(sp*sp,1))+g*mu*.0035*suave(3,9,sp));let tgt,rate;
   if(I.mouse!==null){const q=Math.abs(I.mouse),b=adm(5.6),t=adm(10.5);tgt=Math.sign(I.mouse)*(Math.pow(q,I.pw||1.5)*b+(t-b)*suave(.72,1,q));rate=1.7}
-  else{p.stH=I.st&&Math.sign(I.st)===Math.sign(p.steer||I.st)?Math.min(1.4,(p.stH||0)+dt):0;tgt=I.st*lerp(adm(5),adm(8.4),suave(.4,1.1,p.stH));rate=I.st===0?.3+Math.min(1.3,sp*.2):Math.sign(tgt)!==Math.sign(p.steer)?1.4:.72}
+  else{p.stH=I.st&&Math.sign(I.st)===Math.sign(p.steer||I.st)?Math.min(1.4,(p.stH||0)+dt):0;tgt=I.st*lerp(adm(5),adm(8.4),suave(.4,1.1,p.stH));rate=I.st===0?.3+Math.min(1.3,sp*.2):Math.sign(tgt)!==Math.sign(p.steer)?1.4:.72;
+    // casi parado, las ruedas se quedan donde las dejas; y al deshacer el giro, el volante se para un instante en el centro
+    if(!JG.on){if(I.st===0)rate=Math.min(rate,Math.max(0,sp-(ES.on?2.4:.5))*.45);else if(p.det>0){p.det-=dt;tgt=0}else if(sp<3&&Math.abs(p.steer)>.02&&Math.sign(I.st)!==Math.sign(p.steer)){tgt=0;if(Math.abs(p.steer)<rate*dt*1.5+.004){p.steer=0;p.det=.3}}}}
   p.steer+=clamp((tgt-p.steer)*Math.min(1,dt*22),-rate*dt,rate*dt);
   // ---- pedales: con tecla el pie entra progresivo; con las manos sigue al gesto ----
   const pie=(x,t,teclas,s,a,b)=>{if(t<=x)return Math.max(t,x-dt*s);return Math.min(t,x+dt*(teclas?(x<.42?a:b):6))};

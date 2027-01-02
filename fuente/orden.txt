@@ -75,3 +75,4 @@ pronto.js
 movilv.js
 jx.js
 entrada.js
+escuela.js

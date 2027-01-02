@@ -1,6 +1,6 @@
 // ===== Cielo, luz, cabina, cámara e interfaz =====
 const $=id=>document.getElementById(id);
-const opt={modo:'practica',sitio:'cibeles',caja:'auto',cielo:'dia',trafico:'2',mando:'manos',vol:'auto',calidad:'alta'};
+const opt={modo:'practica',sitio:'cibeles',caja:'auto',cielo:'dia',trafico:'2',mando:'teclas',vol:'auto',calidad:'alta'};
 try{const o=JSON.parse(localStorage.getItem('simMadrid')||'{}');if(!o.v7)delete o.mando;Object.assign(opt,o)}catch(e){}opt.v7=1;if(MOV){opt.calidad='baja';opt.mando='teclas';if(!opt.mv){opt.mv=1;opt.trafico='1'}}const save=()=>{try{localStorage.setItem('simMadrid',JSON.stringify(opt))}catch(e){}};
 const canvas=$('c');let W3=1,H3=1,ready=false,playing=false,paused=false,builtSky=null,envRT=null,my=null,cock={},view=0,mirr=[],frame=0,rainPts=null,spot=null,ptl=[],sky=null;
 let look={yaw:0,pit:0,ty:0,tp:0,drag:false,glance:0},pr=1;
