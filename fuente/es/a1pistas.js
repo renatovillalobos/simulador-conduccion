@@ -11,7 +11,8 @@ const TIPOS={
  garaje:{n:'Garaje con columnas',g:'aparcar',d:'Techo bajo, columnas y poco sitio para girar.',fam:'bat',at:1,gar:1}};
 const NIV=['Hueco grande','Hueco normal','Hueco justo, con coches esperando'];
 // devuelve la pista de un tipo y un nivel: inicio, plaza, obstáculos, aceras y pintura
-function pistaDe(k,nv){const T=TIPOS[k],P={k,nv,T,ob:[],ac:[],pin:[],mu:[],ve:[],s:{x:0,y:-14,h:0},my:4.3,mw:1.8};
+function pistaDe(k,nv){const T=TIPOS[k]||{},P={k,nv,T,ob:[],ac:[],pin:[],mu:[],ve:[],s:{x:0,y:-14,h:0},my:4.3,mw:1.8};
+ if(k==='vuelta'){const w=[4.9,4.5,4.1][nv];P.g={x:-w/2,y:0,h:-Math.PI};P.s={x:w/2,y:-8,h:0};P.an=[-w,w];P.v0=[-9,9];P.ga=.1;P.bor=null;return P}
  const car=(x,y,h,i)=>{const q={x,y,h,L:4.3,W:1.8,t:'coche',i};P.ob.push(q);return q},mu=(x,y,L,W,H,t='muro',h=0)=>{const q={x,y,h,L,W,t,H};P.ob.push(q);P.mu.push(q)};
  if(T.fam==='linea'){const S=T.lado,g=(T.hu||[2.9,2,1.45])[nv],kx=3.9*S,cx=2.75*S,Le=4.3+g;P.bor={x:kx,s:S};P.g={x:2.8*S,y:0,h:0};P.pl={x:2.78*S,y:0,h:0,L:Le,W:2.2};P.pe=(T.pe||[0,0,0])[nv];P.ga=.17-.04*nv;if(T.hu)P.ga=.1;
   for(let i=0;i<5;i++){car(cx,Le/2+2.15+i*5.35,0,i);car(cx,-Le/2-2.15-i*5.35,0,i+5)}

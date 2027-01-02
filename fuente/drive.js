@@ -102,7 +102,7 @@ function stepExam(dt){const p=player,sp=Math.abs(p.v),kmh=sp*3.6;ex.t+=dt;const 
       if(hold('bus',L.e.bus&&L.k===0&&Math.abs(L.off)<1.2&&L.s>9&&L.p.len-L.s>28&&sp>2&&!amb,dt,1.3))fault('bus','D')
       if(hold('left',ln>minC&&!L.e.bus&&!needL&&!busy&&!amb&&kmh>12,dt,10))fault('left','L')}else ex.lanePrev=null;
     for(const c of cars){if(otroNivel(c,p))continue;const dx=c.x-p.x,dz=c.z-p.z,al=dx*p.fx+dz*p.fz,la=-dx*p.fz+dz*p.fx;if(c.kind==='bike'&&Math.abs(al)<2.4&&la>0&&la<p.W/2+c.W/2+.85&&sp>c.v+1)fault('side','D')}
-    if(hold('lento',L.e.ap&&L.e.n>1&&kmh<Math.min(60,L.e.lim*.7)&&L.s>150&&!amb&&!(p.dmg>2)&&!(lead2()&&lead2().g<45),dt,7))fault('lento','L',`${Math.round(kmh)} km/h`);
+    if(hold('lento',L.e.ap&&L.e.n>1&&kmh<Math.min(60,L.e.lim*.7)&&L.s>150&&!amb&&!(p.dmg>2)&&!(lead2()&&lead2().g<80),dt,7))fault('lento','L',`${Math.round(kmh)} km/h`);
     const g=lead2();if(hold('near',g&&g.g<Math.max(2,sp*(L.e.ap?.95:.75))&&sp>5.5&&g.c.v>2,dt,2.2))fault('near','D')}
   // ambulancia
   if(amb){const dx=p.x-amb.x,dz=p.z-amb.z,al=dx*amb.fx+dz*amb.fz,la=Math.abs(dx*-amb.fz+dz*amb.fx);if(hold('amb',al>3&&al<26&&la<1.95&&sp>1&&amb.fx*p.fx+amb.fz*p.fz>.8,dt,7))fault('amb','D')}
