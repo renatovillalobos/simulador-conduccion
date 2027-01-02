@@ -1,0 +1,11 @@
+// ===== Nadie se queda atascado: si un enemigo quiere llegar hasta ti y no avanza, busca otra forma =====
+{const ND=new Set(['nido','gusano','pinata','nave']);
+ const quiere=e=>!e.mu&&e.b!=='a'&&e.net===undefined&&!e.D.vu&&!e.D.fijo&&!e.D.bot&&!ND.has(e.t)&&!e.gu&&!e.esp&&!e.mo&&!e.trp&&!(e.nac>0)&&!(e.lev>0)&&!(e.ent>0)&&!(e.len>simT)&&!(e.atu>simT)&&!(e.cg)&&!e.amN&&!e.comp&&!(e.tb>0)&&!(e.ca_>0)&&!(e.sy>0)&&!(e.tCa>0);
+ // sigue el mapa de caminos sin chocar con coches ni quedarse en las esquinas
+ const pasa=(e,dt)=>{e.pas_-=dt;const n=navHacia(e);if(!n)return false;const v=Math.max(1.6,Math.min(e.D.v,4)),dx=n[0]-e.x,dz=n[1]-e.z,d=hyp(dx,dz)||1,x=e.x+dx/d*v*dt,z=e.z+dz/d*v*dt;if(solido(x,z,.2)&&!solido(e.x,e.z,.2))return false;e.x=x;e.z=z;e.vr=v;e.h+=clamp(wrap(Math.atan2(dx,-dz)-e.h),-5*dt,5*dt);return true};
+ const e0=estadoZ;estadoZ=(e,dt)=>{if(e.pas_>0&&quiere(e)){const B=e.B;if(hyp(player.x-e.x,player.z-e.z)>(e.D.al||1.3)+e.D.r+1.2&&(!B||B.yo)&&pasa(e,dt))return true;e.pas_=0}return e0(e,dt)};
+ // si la persona que persigue está donde no puede llegar, la deja y va a por ti
+ const b0=blanco;blanco=e=>{const n=e.noC;if(!n||n[1]<simT)return b0(e);const q=n[0],r=q.rag;q.rag=1;try{return b0(e)}finally{q.rag=r}};
+ const p0=pasoE;let t=0;pasoE=dt=>{p0(dt);if(!JG.on||CA.muerto||(t-=dt)>0)return;t=.5;const p=player;for(const e of CA.en){if(!quiere(e)){e.at_=0;e.ax=e.x;e.az=e.z;continue}if(e.B&&!e.B.yo){const q=e.B.ci;if(q&&e.ax!==undefined&&hyp(e.x-e.ax,e.z-e.az)<.28&&!e.mo)e.ac_=(e.ac_||0)+.5;else e.ac_=Math.max(0,(e.ac_||0)-.5);if(e.ac_>=3){e.noC=[q,simT+15];e.ac_=0;e.B=null;e.tB=0}e.at_=0;e.ax=e.x;e.az=e.z;continue}const d=hyp(e.x-p.x,e.z-p.z),me=(e.D.al||1.3)+(CA.pie?.5:Math.min(p.L,2.6)*.5+.6)+e.D.r;if(e.ax===undefined||d<me||d>130||e.D.di&&e.ve){e.at_=0;e.ax=e.x;e.az=e.z;continue}
+   const m=hyp(e.x-e.ax,e.z-e.az);if(m>.28){e.at_=Math.max(0,(e.at_||0)-.8)}else e.at_=(e.at_||0)+.5;e.ax=e.x;e.az=e.z;
+   if(e.at_>=6){e.at_=1;e.pas_=0;if(!veoP(e.x,e.z)||d>45){const q=sitioE(Math.min(22,d),34);if(q){e.x=q[0];e.z=q[1];e.ax=e.x;e.az=e.z;e.B=null;e.tB=0;e.es===undefined||ponE(e,0)}}else if(!e.D.jefe)trepa(e)}else if(e.at_>=2&&!(e.pas_>0)){e.pas_=2.5;e.tR=0;e.dir=undefined;e.lado*=-1}}}}
