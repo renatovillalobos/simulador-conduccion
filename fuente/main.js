@@ -58,8 +58,8 @@ function audioTick(dt){if(!AC||!snd.o)return;const p=player,t=AC.currentTime,on=
 // ----- entrada -----
 const keys={};
 const PREV=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space']);
-addEventListener('keydown',e=>{if(!playing)return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(PREV.has(e.code)||e.code==='Tab')e.preventDefault();if(e.repeat)return;keys[e.code]=1;act(e.code)});
-addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0;if(playing&&!paused)setPause(true)});
+addEventListener('keydown',e=>{if(!playing)return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(PREV.has(e.code)||e.code==='Tab')e.preventDefault();if(e.repeat)return;if(JG.on&&CA.pie&&!paused){if(e.code==='ShiftLeft'||e.code==='ShiftRight')return act('KeyC');if(e.code==='KeyC'){keys.ShiftLeft=CA.rK=1;CA.agT=0;return}if(e.code==='KeyW'||e.code==='ArrowUp'){const n=performance.now();if(n-(CA.tW||0)<280){keys.ShiftLeft=CA.rK=1;CA.agT=0}CA.tW=n}}keys[e.code]=1;act(e.code)});
+addEventListener('keyup',e=>{keys[e.code]=0;if(CA.rK&&(e.code==='KeyC'||e.code==='KeyW'||e.code==='ArrowUp'))keys.ShiftLeft=CA.rK=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0;if(playing&&!paused)setPause(true)});
 function act(k){const p=player;if(k==='Escape'||k==='KeyP'){setPause(!paused);return}if(k==='KeyC'){toggleCam();return}if(paused||HC.busy)return;if(k==='KeyJ'){rescate();return}
   if(k==='KeyQ'){p.blink=p.blink===-1?0:-1;p.blinkArm=0;blT=0}if(k==='KeyE'){p.blink=p.blink===1?0:1;p.blinkArm=0;blT=0}
   if(k==='Space'){p.hand=!p.hand;p.espera=0}if(k==='KeyB'){p.belt=!p.belt;beep(700,.05)}if(k==='KeyL'){p.lm=(p.lm+1)%3;p.lights=p.lm===2;if(!p.lights)p.high=false;beep(900,.03,.06)}if(k==='KeyK'){if(p.lights){p.high=!p.high;beep(900,.03,.06)}else msg('Enciende antes la luz de cruce (L)')}if(k==='KeyG'){p.hz=!p.hz;blT=0}if(k==='KeyT')p.wip=p.wip?0:1;

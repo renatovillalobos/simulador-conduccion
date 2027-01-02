@@ -73,7 +73,7 @@ const PWX={
  vuelo:{n:'Volar',d:'Mira hacia donde quieras ir',e:38,cd:1.5,c:'#ff9ecb',pie:1,i:icP('M12 21V9M12 9C9 3 4 4 1 7C5 7 6 10 12 13M12 9C15 3 20 4 23 7C19 7 18 10 12 13')}},PWK=Object.keys(PWX);
 const POD={en:100,sel:'onda',t:{},cd:{},esc:0,tie:0,vel:0,vue:0,co:null,gas:0,ult:[],inf:0,des:{},uso:{},m:null};
 {const s=lsX('pod')||{};for(const k of PWK){if(s.d&&s.d[k])POD.des[k]=1;POD.uso[k]=s.u&&+s.u[k]||0}POD.sel=PWK.find(k=>POD.des[k])||'onda'}
-let guardaP=()=>{};guardaP=()=>lsX("pod",{d:POD.des,u:POD.uso});const nivP=k=>POD.uso[k]>=45?3:POD.uso[k]>=14?2:1,tengoP=k=>!!POD.des[k];
+let guardaP=()=>{};guardaP=()=>lsX("pod",{d:POD.des,u:POD.uso});const nivP=k=>POD.uso[k]>=45?3:POD.uso[k]>=14?2:1,TODP=()=>PTD.on?PTD.jn>0&&PTD.S&&PTD.S.md==='infinito':['zombis','malos','bestias','locura','amigos'].includes(CA.mis),tengoP=k=>!!POD.des[k]||TODP(); // en las oleadas, todos los poderes para todos
 const manoX=(s=0)=>{const q=new V3(.28*(s||1),-.24,-.7).applyQuaternion(cam.quaternion);return CA.pie&&view===0?q.add(cam.position):new V3(player.x,(CA.pie?CA.y+1.3:alt(player.x,player.z)+1.4),player.z)},miraX=()=>CA.pie?mira3(new V3()).clone():new V3(player.fx,.02,player.fz);
 function ganaP(k){if(!POD.des[k]){POD.des[k]=1;POD.sel=k;guardaP();grita('Nuevo poder: '+PWX[k].n);dice(PWX[k].d+(MOV?'. Toca su botón':'. Úsalo con K y cambia con I'),6)}else{POD.uso[k]=(POD.uso[k]||0)+6;avisaN(k,6);POD.en=100;suma(150,PWX[k].n+' más fuerte')}pintaPo(1);SNX.silbo(1)}
 function avisaN(k,n){const a=POD.uso[k]-n,b=POD.uso[k];for(const[q,l]of[[14,2],[45,3]])if(a<q&&b>=q){grita(PWX[k].n+' · nivel '+l);tonoC('triangle',520,1040,.2,.4);tonoC('triangle',780,1560,.2,.5,.15)}guardaP()}
@@ -1726,7 +1726,7 @@ const iniS=S=>{PTD.pvp=0;PTD.hie=0;PTD.vm=1;GRP.k={};GRP.ob=[];GRP.ts=0;GRP.pu='
  todosCaen=(M,S,dt)=>{M.tk=enPie(S).length?0:(M.tk||0)+dt;return M.tk>2.2};
 // ---------- oleadas infinitas ----------
 const TIPI=['zombis','malos','bestias','locura'];
-MODX.infinito={g:'s',n:'Oleadas infinitas',c:'Zombis, malos, bestias o todo a la vez, sin final',bots:1,tarde:1,olas:1,sor:1,f:['Cada oleada trae más enemigos. No hay última.','Si alguien cae, acércate para levantarlo. Si no, vuelve en la siguiente oleada.','Se acaba cuando no queda nadie en pie.'],op:['Enemigos',['Zombis','Banda de malos','Bestias sueltas','Locura total']],
+MODX.infinito={g:'s',n:'Oleadas infinitas',c:'Zombis, malos, bestias o todo a la vez, sin final',bots:1,tarde:1,olas:1,sor:1,f:['Cada oleada trae más enemigos. No hay última. Todos tenéis todos los poderes.','Si alguien cae, acércate para levantarlo. Si no, vuelve en la siguiente oleada.','Se acaba cuando no queda nadie en pie.'],op:['Enemigos',['Zombis','Banda de malos','Bestias sueltas','Locura total']],
  ini(S){iniS(S);this.ov=0;this.tk=0;CA.ola=0;if(mandaP()){CA.cola=[];CA.tO=5;ponS(S=>{S.p={b:{},ok:1}})}},fin(){finG();CA.ola=0;CA.cola=[]},relevo(){CA.cola=CA.cola||[]},
  mata(S,e,k){if(k)contG(S,k,e.D.jefe?10:1)},
  paso(S,dt,ma){if(!S.p.ok)return;pasoG(S,dt);if(CA.ola!==this.ov){const a=this.ov;this.ov=CA.ola;if(CA.ola>0){granP('Oleada '+CA.ola,CA.ola%5===0?'Viene alguien grande':'',1.9);beep(300,.4,.12);if(a>0){CA.hp=Math.min(100,CA.hp+35);if(CA.muerto){const q=amigoV(S)||S.c,z=sitioP(q,5,rnX(TAU));reviveP(z[0],z[1],q)}}}}

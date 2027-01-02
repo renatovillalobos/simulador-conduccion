@@ -6,7 +6,7 @@ const iniS=S=>{PTD.pvp=0;PTD.hie=0;PTD.vm=1;GRP.k={};GRP.ob=[];GRP.ts=0;GRP.pu='
  todosCaen=(M,S,dt)=>{M.tk=enPie(S).length?0:(M.tk||0)+dt;return M.tk>2.2};
 // ---------- oleadas infinitas ----------
 const TIPI=['zombis','malos','bestias','locura'];
-MODX.infinito={g:'s',n:'Oleadas infinitas',c:'Zombis, malos, bestias o todo a la vez, sin final',bots:1,tarde:1,olas:1,sor:1,f:['Cada oleada trae más enemigos. No hay última.','Si alguien cae, acércate para levantarlo. Si no, vuelve en la siguiente oleada.','Se acaba cuando no queda nadie en pie.'],op:['Enemigos',['Zombis','Banda de malos','Bestias sueltas','Locura total']],
+MODX.infinito={g:'s',n:'Oleadas infinitas',c:'Zombis, malos, bestias o todo a la vez, sin final',bots:1,tarde:1,olas:1,sor:1,f:['Cada oleada trae más enemigos. No hay última. Todos tenéis todos los poderes.','Si alguien cae, acércate para levantarlo. Si no, vuelve en la siguiente oleada.','Se acaba cuando no queda nadie en pie.'],op:['Enemigos',['Zombis','Banda de malos','Bestias sueltas','Locura total']],
  ini(S){iniS(S);this.ov=0;this.tk=0;CA.ola=0;if(mandaP()){CA.cola=[];CA.tO=5;ponS(S=>{S.p={b:{},ok:1}})}},fin(){finG();CA.ola=0;CA.cola=[]},relevo(){CA.cola=CA.cola||[]},
  mata(S,e,k){if(k)contG(S,k,e.D.jefe?10:1)},
  paso(S,dt,ma){if(!S.p.ok)return;pasoG(S,dt);if(CA.ola!==this.ov){const a=this.ov;this.ov=CA.ola;if(CA.ola>0){granP('Oleada '+CA.ola,CA.ola%5===0?'Viene alguien grande':'',1.9);beep(300,.4,.12);if(a>0){CA.hp=Math.min(100,CA.hp+35);if(CA.muerto){const q=amigoV(S)||S.c,z=sitioP(q,5,rnX(TAU));reviveP(z[0],z[1],q)}}}}
